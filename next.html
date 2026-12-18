@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Archive — Next</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    if (sessionStorage.getItem("private_archive_unlocked") !== "true") {
+      window.location.replace("index.html");
+    }
+  </script>
+</head>
+<body>
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <main class="surprise-stage">
+    <div class="surprise-row">
+      <div class="cutout-wrap">
+        <svg class="sparkle sp-1" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" />
+        </svg>
+        <svg class="sparkle sp-2" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" />
+        </svg>
+        <svg class="sparkle sp-3" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" />
+        </svg>
+        <svg class="sparkle sp-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" />
+        </svg>
+        <svg class="sparkle sp-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" />
+        </svg>
+        <svg class="sparkle sp-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2l2.1 7.9L22 12l-7.9 2.1L12 22l-2.1-7.9L2 12l7.9-2.1z" />
+        </svg>
+
+        <img src="next-photo.png" alt="รูปพิเศษของเรา" class="cutout-photo" />
+      </div>
+
+      <p class="cutout-side-text">luv u 3000  ^^</p>
+    </div>
+  </main>
+
+  <div id="yt-player-wrap" class="yt-player-wrap" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

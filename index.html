@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Our Little Archive — พื้นที่อวดคนโปรด</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Mali:wght@500;600;700&family=Noto+Sans+Thai:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- พื้นหลังหิมะตกเล็กๆ ถี่ๆ (ไม่บังการคลิก) -->
+  <canvas id="snow-canvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- =========================================================
+       หน้าจอล็อกรหัสผ่าน (Password Gate)
+       ========================================================= -->
+  <div id="lock-screen" class="lock-screen" role="dialog" aria-modal="true" aria-labelledby="lock-title">
+    <div class="lock-backdrop"></div>
+    <div class="lock-card" id="lock-card">
+      <div class="lock-mascot" aria-label="My Melody Sticker">
+        <div
+          class="tenor-gif-embed"
+          data-postid="7455435583221776100"
+          data-share-method="host"
+          data-aspect-ratio="1"
+          data-width="100%"
+        >
+          <a href="https://tenor.com/view/cingcing-my-melody-gif-7455435583221776100">Cingcing-my Melody Sticker</a>
+          from <a href="https://tenor.com/search/cingcing-my+melody-stickers">Cingcing-my Melody Stickers</a>
+        </div>
+      </div>
+
+      <p class="lock-eyebrow">MY MELODY PRIVATE ARCHIVE</p>
+      <h1 id="lock-title" class="lock-title">พื้นที่สำหรับคนพิเศษ</h1>
+      <p class="lock-subtitle">กรุณากดรหัสตัวเลข 7 หลักเพื่อเข้าสู่หน้าเว็บหลัก</p>
+
+      <div class="pin-display" id="pin-display" aria-label="สถานะการกรอกรหัสผ่าน">
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+        <span class="pin-dot"></span>
+      </div>
+
+      <p id="lock-error" class="lock-error" aria-live="polite"></p>
+
+      <div class="keypad-grid" role="group" aria-label="แป้นกดรหัสตัวเลข">
+        <button type="button" class="key-btn" data-digit="1">1</button>
+        <button type="button" class="key-btn" data-digit="2">2</button>
+        <button type="button" class="key-btn" data-digit="3">3</button>
+        <button type="button" class="key-btn" data-digit="4">4</button>
+        <button type="button" class="key-btn" data-digit="5">5</button>
+        <button type="button" class="key-btn" data-digit="6">6</button>
+        <button type="button" class="key-btn" data-digit="7">7</button>
+        <button type="button" class="key-btn" data-digit="8">8</button>
+        <button type="button" class="key-btn" data-digit="9">9</button>
+        <button type="button" class="key-btn key-action" id="pin-clear-btn" aria-label="ล้างรหัส">ล้าง</button>
+        <button type="button" class="key-btn" data-digit="0">0</button>
+        <button type="button" class="key-btn key-action" id="pin-back-btn" aria-label="ลบตัวเลข">
+          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 6H9l-6 6 6 6h12a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2z" />
+            <path d="m17 10-4 4m0-4 4 4" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="lock-hint-wrap">
+        <button type="button" id="hint-btn" class="hint-toggle">ดูคำใบ้รหัสผ่าน</button>
+        <p id="hint-text" class="hint-text hidden">คำใบ้: กดตัวเลข 7 หลัก (วันสำคัญของเรา)</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       หน้าเว็บหลัก (Main Content)
+       ========================================================= -->
+  <div id="main-app" class="main-app locked-hidden">
+    <!-- แถบนำทางด้านบน -->
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#mail" class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg class="icon-svg-sm" viewBox="0 0 32 32" fill="none">
+              <path d="M11 14C9.5 7 11 3 13.5 3C15.5 3 16 8 15.5 12.5" fill="#F9B4CC" stroke="#E2739B" stroke-width="1.6" stroke-linecap="round"/>
+              <path d="M21 14C22.5 7 21 3 18.5 3C16.5 3 16 8 16.5 12.5" fill="#F9B4CC" stroke="#E2739B" stroke-width="1.6" stroke-linecap="round"/>
+              <ellipse cx="16" cy="20" rx="9.5" ry="8" fill="#F9B4CC" stroke="#E2739B" stroke-width="1.6"/>
+              <ellipse cx="16" cy="21" rx="6.5" ry="5.5" fill="#FFFDFD"/>
+              <circle cx="13.5" cy="20.5" r="1" fill="#5B3343"/>
+              <circle cx="18.5" cy="20.5" r="1" fill="#5B3343"/>
+              <ellipse cx="16" cy="22.2" rx="1.1" ry="0.8" fill="#F7C97E"/>
+            </svg>
+          </span>
+          <span class="brand-text">MY MELODY ARCHIVE</span>
+        </a>
+
+        <nav class="site-nav" aria-label="เมนูหลัก">
+          <a href="#mail">u got mail</a>
+        </nav>
+
+        <div class="header-actions">
+          <button type="button" id="music-toggle-btn" class="relock-btn hidden" title="เปิดหรือปิดเพลง">
+            <svg class="icon-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M9 18V5l12-2v13" />
+              <circle cx="6" cy="18" r="3" />
+              <circle cx="18" cy="16" r="3" />
+            </svg>
+            <span id="music-toggle-label">เพลง: เล่นอยู่</span>
+          </button>
+
+          <button type="button" id="relock-btn" class="relock-btn" title="ล็อกหน้าจออีกครั้ง">
+            <svg class="icon-svg-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7">
+              <rect x="4" y="10" width="16" height="10" rx="2.5" />
+              <path d="M8 10V7a4 4 0 0 1 8 0v3" />
+            </svg>
+            <span>ล็อกหน้าจอ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- 1. Interactive Envelope Section (u got mail) -->
+      <section id="mail" class="section-pad mail-hero-pad">
+        <div class="container">
+          <div class="mail-stage reveal">
+            <p class="mail-bounce-text">u got mail</p>
+
+            <button
+              type="button"
+              id="envelope-btn"
+              class="envelope-btn"
+              aria-expanded="false"
+              aria-controls="mail-card"
+            >
+              <span class="envelope-body">
+                <span class="envelope-flap"></span>
+                <span class="envelope-pocket"></span>
+                <span class="envelope-seal" aria-hidden="true">
+                  <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 20.5s-7.5-4.8-9.3-9.2C1.4 8.1 3.4 4.5 6.9 4.5c2 0 3.6 1 5.1 2.7 1.5-1.7 3.1-2.7 5.1-2.7 3.5 0 5.5 3.6 4.2 6.8-1.8 4.4-9.3 9.2-9.3 9.2z" />
+                  </svg>
+                </span>
+              </span>
+              <span class="envelope-tap-hint" id="envelope-tap-hint">pls click meeee !!!!!</span>
+            </button>
+
+            <div id="mail-card" class="mail-card hidden">
+              <div class="mail-gif-box mail-gif-full">
+                <div
+                  class="tenor-gif-embed"
+                  data-postid="13648656007156489393"
+                  data-share-method="host"
+                  data-aspect-ratio="1.44767"
+                  data-width="100%"
+                >
+                  <a href="https://tenor.com/view/hello-kitty-my-melody-sanrio-lipexly-lipegifs-gif-13648656007156489393">Hello Kitty My Melody GIF</a>
+                  from <a href="https://tenor.com/search/hello+kitty-gifs">Hello Kitty GIFs</a>
+                </div>
+              </div>
+              <p class="mail-anniversary-text">happy anniversary 1 year 2 month na babe :3</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Secret Letter Section -->
+      <section id="letter" class="section-pad">
+        <div class="container">
+          <div class="letter-box reveal">
+            <div class="ribbon-divider" aria-hidden="true">
+              <svg class="ribbon-svg" viewBox="0 0 64 28" fill="none">
+                <path d="M30 14C22 6 10 6 10 14C10 22 22 22 30 14Z" fill="#F9B4CC" stroke="#E2739B" stroke-width="1.6"/>
+                <path d="M34 14C42 6 54 6 54 14C54 22 42 22 34 14Z" fill="#F9B4CC" stroke="#E2739B" stroke-width="1.6"/>
+                <circle cx="32" cy="14" r="4" fill="#FFFDFD" stroke="#E2739B" stroke-width="1.6"/>
+              </svg>
+            </div>
+            <p class="eyebrow">A NOTE FOR YOU</p>
+            <p class="letter-preview">
+              ขอโทษที่ช้านะอ้วน
+            </p>
+            <button type="button" id="secret-msg-btn" class="secondary-btn">more</button>
+            <div id="secret-msg-body" class="secret-msg-body hidden">
+              <p>
+                เย่ เค้ารักอ้วนนะ เเปปๆก็จะปีใหม่อีกเเล้วดีใจมั้ย เค้ารู้สึกว่าเป็นเเปปเดียวมากเลยเหมือนเพิ่งอวยพรปีใหม่เทอไปเอง เค้าดีใจที่ได้เจอเธอนะ เค้ารักอ้วนมากกกกเลยรู้มั้ย รักที่สุดเลย ขอบคุณที่คอยอยู่กับเค้าตลอดนะ ไม่ว่าเค้าจะนิสัยไม่ดีใส่อ้วนเเค่ไหนอ้วนก็ยังไม่เคยทิ้งเค้าไปไหน รักที่สุดเยย อ้วนคือคนเเรกที่เค้าทำอาไรเเบบนี้ให้นะ ดีใจมั้ย เค้าไม่เคยรักใครเท่านี้มาก่อนเลย เเหะ เชื่อมั้ย 555 เเต่จริงๆนะ อยู่ด้วยกันตลอดไปเลยนะ อยู่เป็นคนเเรกของปีใหม่เค้าในทุกๆปีเลยนะอ้วน ขอให้ผ่านไปปีหน้า ขอให้เรามีเเต่เรื่องดีๆ รักกันมากกว่าเดิมเเล้วก็ได้เจอกันนะ ขอให้อ้วนติดมหาลัยที่ชอบติดคณะที่อยากเรียน เค้าจะช่วยอ้วนทุกๆอย่างเอง ขอให้เราได้อยู่ใกล้ๆกันได้ดูเเลกันไปเเบบนี้จนโตเลยนะ ขอให้อ้วนปลอดภัยจากทุกๆสิ่งทุกๆอย่าง ไม่ป่วยบ่อยๆ สุขภาพเเข็งเเรง ไม่มีอุบัติเหตุอะไรเกิดขึ้น ขอให้ปีหน้า เป็นปีที่ดีสำหรับเราสองคนนะ เค้ายกพรของเค้าให้อ้วนหมดเลยนะ ตั้งใจทำสิ่งที่อย่างทำให้สำเร็จนะอ้วน เเล้วก็อย่ามัวเเต่ลังเลอะไรที่ไม่ควรลังเลนะ ใช้ชีวิตให้ดีๆ เล้วเราจะได้มีกันในอนาคตนา งดเล่นเดิม งดเเทงมวยด้วย ห้ามเด้ดขาดเลย เค้าเเบน เเล้วก็ขอให้เรา ไม่โกรธกันบ่อยทะเลาะกันน้อยๆ ไม่ใช้อีโก้ใส่กัน เเล้วก็งดประชดกันด้วย ( อันนี้ห้ามโดยเด้ดขาดเพราะเดะสลิ้งเเตกคู่ ) เเต่ทะเลาะกันยังไงเค้าก็รักอ้วนเหมือนเดิมอยู่ดีนั่นเเหละ ทุกครั้งไม่เคยรักน้อยลงเลยนะถึงจะขี้ประชดใส่ก็ตาม อ้วนก็ต้องง้อเค้าหน่อยนะ เค้าก็เป็นของเค้าเเบบนี้เเหละ ห้ามท้อเด้อขาด ห้ามหยุดง้อ เพราะจะยิ่งน้อยใจ เค้าไม่รู้จะพิมอาไรเเล้วง่ะ เเต่เอาเปนว่า เค้ารักอ้วนมากกว่าที่อ้วนคิดมากๆเลยนะ hnv kub &lt;  3
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="next-page-wrap">
+        <a href="next.html" class="next-page-btn">
+          <span>next</span>
+          <svg class="icon-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 12h14" />
+            <path d="m13 6 6 6-6 6" />
+          </svg>
+        </a>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>OUR PRIVATE ARCHIVE — MADE WITH ALL MY HEART</p>
+      </div>
+    </footer>
+  </div>
+
+  <!-- กล่องเล่นเพลง YouTube (ซ่อนไว้ด้านหลัง จะเริ่มเล่นเมื่อใส่รหัสผ่านถูกต้อง) -->
+  <div id="yt-player-wrap" class="yt-player-wrap" aria-hidden="true"></div>
+
+  <script src="script.js"></script>
+  <script type="text/javascript" async src="https://tenor.com/embed.js"></script>
+</body>
+</html>
